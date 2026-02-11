@@ -1,0 +1,3451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillStream - Dynamic Workforce Upskilling</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+            --gray-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f1f5f9;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-login, .btn-signup {
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-signup {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-signup:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 3rem;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8fafc;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background-color: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Authentication Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .auth-modal {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .auth-modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .modal-tabs {
+            display: flex;
+            background-color: #f1f5f9;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .switch-form {
+            margin-top: 1rem;
+            color: var(--gray-color);
+        }
+
+        .switch-form a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Enhanced Hero Section with Background Image */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(37, 99, 235, 0.85), rgba(30, 64, 175, 0.85)),
+                        url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(37, 99, 235, 0.7) 0%, rgba(59, 130, 246, 0.7) 50%, rgba(30, 64, 175, 0.7) 100%);
+            mix-blend-mode: multiply;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover:before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Floating elements for hero */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Featured Categories */
+        .categories-section {
+            padding: 5rem 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .categories-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, rgba(37, 99, 235, 0.1), transparent);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background-color: #f8fafc;
+            border-radius: var(--border-radius);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .category-card:hover:before {
+            transform: scaleX(1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.2);
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+            background: linear-gradient(to bottom, #f8fafc, white);
+        }
+
+        .section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+        }
+
+        /* Course Catalog */
+        .course-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background-color: transparent;
+            color: var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .course-card {
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            background-color: white;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Course Image Styles */
+        .course-image {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover .course-image-bg {
+            transform: scale(1.1);
+        }
+
+        /* Data Analytics Course Image */
+        .data-analytics-image {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .data-analytics-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .data-icon-container {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            z-index: 1;
+        }
+
+        .data-icon {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .course-image-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-image-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-align: center;
+            z-index: 1;
+            margin-top: 0.3rem;
+        }
+
+        .specialization-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #7c3aed;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        /* Cloud Course Image */
+        .cloud-image {
+            background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+            position: relative;
+        }
+
+        .cloud-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm0 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm0 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cloud-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+
+        .cloud-text {
+            position: absolute;
+            bottom: 1rem;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Security Course Image */
+        .security-image {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            position: relative;
+        }
+
+        .security-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 18v12h12v12H12V30h12V18h12zm-6 0v12h-6V18h6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .shield-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+
+        .security-text {
+            position: absolute;
+            bottom: 1rem;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--warning-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            z-index: 1;
+        }
+
+        .course-content {
+            padding: 2rem;
+        }
+
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--warning-color);
+        }
+
+        .course-price {
+            font-weight: 700;
+            color: var(--success-color);
+            font-size: 1.3rem;
+        }
+
+        /* Employee Profile */
+        .profile-container {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-box {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-top: 0.5rem;
+        }
+
+        .progress-container {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), #34d399);
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            z-index: 1;
+            background-size: 50px 50px;
+            animation: move 2s linear infinite;
+        }
+
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        .learning-style {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .learning-style i {
+            color: var(--warning-color);
+        }
+
+        /* Path Logic */
+        .path-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .path-step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: #f8fafc;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .path-step:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .path-step:hover:before {
+            transform: translateX(100%);
+        }
+
+        .path-step:hover {
+            background-color: #e0f2fe;
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .action-btn.secondary {
+            background-color: #e2e8f0;
+            color: var(--dark-color);
+        }
+
+        .action-btn.secondary:hover {
+            background-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dashboard-card {
+            background-color: #f8fafc;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .dashboard-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .dashboard-card h3 i {
+            color: var(--primary-color);
+        }
+
+        .certification-path {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .certification-path li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .certification-path li:last-child {
+            border-bottom: none;
+        }
+
+        .path-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .path-status.completed {
+            background-color: var(--success-color);
+        }
+
+        .path-status.current {
+            background-color: var(--warning-color);
+        }
+
+        .path-status.pending {
+            background-color: #e2e8f0;
+        }
+
+        .time-estimate {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .recommended-asset {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .recommended-asset:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .recommended-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #dbeafe, #93c5fd);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        /* Course Detail Page */
+        .course-detail-header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-detail-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'%3E%3Ccircle cx='50' cy='50' r='1'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .course-detail-container {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .course-main-content {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .course-sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .course-sidebar-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .course-features li {
+            padding: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .course-features i {
+            color: var(--success-color);
+            font-size: 1.2rem;
+        }
+
+        .enroll-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .enroll-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .module-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .module-item {
+            padding: 1.2rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .module-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary-color);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .module-item:hover:before {
+            transform: scaleY(1);
+        }
+
+        .module-item:hover {
+            background-color: #f8fafc;
+            transform: translateX(5px);
+        }
+
+        .module-duration {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* Instructor Profile */
+        .instructor-card {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .instructor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* My Learning Page - Enhanced */
+        .learning-courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .learning-course-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .learning-course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .learning-progress {
+            padding: 1rem 1.5rem;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Learning Stats Cards */
+        .learning-stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .learning-stat-card {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+        }
+
+        .learning-stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .learning-stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .learning-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .learning-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        /* Learning Timeline */
+        .learning-timeline {
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: flex-start;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-date {
+            min-width: 80px;
+            background-color: #f1f5f9;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-content h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* Recommendation Tags */
+        .recommendation-tag {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: var(--primary-color);
+            padding: 0.3rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            margin-right: 0.3rem;
+        }
+
+        .recommendation-reason {
+            background-color: #f0f9ff;
+            border-left: 3px solid var(--primary-color);
+            padding: 0.8rem 1rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h4:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+        }
+
+        /* Logout Button */
+        .btn-logout {
+            background-color: transparent;
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .btn-logout:hover {
+            background-color: var(--danger-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Page Navigation */
+        .page-nav {
+            display: none;
+            background-color: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+            background: linear-gradient(to right, #f8fafc, white);
+        }
+
+        .page-nav.active {
+            display: block;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        /* Achievements */
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .achievement-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Tags */
+        .asset-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.2rem 0.5rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag.difficulty {
+            background-color: #dbeafe;
+            color: var(--primary-color);
+        }
+
+        .tag.format {
+            background-color: #dcfce7;
+            color: var(--success-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-login, .btn-signup {
+                width: 100%;
+            }
+
+            .search-container {
+                width: 100%;
+                order: 3;
+                margin-top: 1rem;
+            }
+
+            .hero {
+                padding: 4rem 0;
+                min-height: 70vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .profile-container {
+                flex-direction: column;
+            }
+
+            .path-step {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .step-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .auth-modal {
+                width: 90%;
+                margin: 0 1rem;
+            }
+
+            .course-detail-container {
+                flex-direction: column;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Page-specific styles */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" id="homeLink">
+                    <i class="fas fa-stream"></i>
+                    <span>SkillStream</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="explore">Explore</a></li>
+                    <li><a href="#" class="nav-link" data-page="mylearning">My Learning</a></li>
+                    <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="profile">Profile</a></li>
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search courses..." id="searchInput">
+                    </div>
+                    <div class="auth-buttons" id="authButtons">
+                        <!-- Buttons will be populated by JavaScript based on login state -->
+                    </div>
+                </ul>
+                <div class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Navigation -->
+    <div class="page-nav" id="pageNav">
+        <div class="container">
+            <h1 class="page-title" id="pageTitle">SkillStream</h1>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Welcome to SkillStream</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">Log In</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+            <div class="modal-body">
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-footer">
+                        <button type="submit" class="btn-submit">Log In</button>
+                        <p class="switch-form">Don't have an account? <a id="switchToSignup">Sign up here</a></p>
+                    </div>
+                </form>
+
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                        <small>Must be at least 8 characters long</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupDepartment">Department</label>
+                        <select id="signupDepartment" class="form-control" required>
+                            <option value="">Select Department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="HR">Human Resources</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupRole">Role</label>
+                        <input type="text" id="signupRole" class="form-control" placeholder="Enter your role" required>
+                    </div>
+                    <div class="form-footer">
+                        <button type="submit" class="btn-submit">Create Account</button>
+                        <p class="switch-form">Already have an account? <a id="switchToLogin">Log in here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div class="page-content active" id="homePage">
+        <!-- Enhanced Hero Section -->
+        <section class="hero" id="home">
+            <div class="floating-elements">
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+            </div>
+            <div class="container">
+                <h1>Dynamic Workforce Upskilling</h1>
+                <p>SkillStream builds personalized professional development tracks that adapt to each employee's learning style, background, and real-time performance. Transform your career with AI-driven learning paths.</p>
+                <a href="#" class="cta-button nav-link" data-page="explore">Explore Courses</a>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section class="categories-section">
+            <div class="container">
+                <h2>Browse by Category</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="cloud">
+                        <div class="category-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3>Cloud Computing</h3>
+                        <p>Master AWS, Azure, and Google Cloud platforms</p>
+                    </div>
+                    <div class="category-card" data-category="security">
+                        <div class="category-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Cybersecurity</h3>
+                        <p>Learn to protect systems and data from threats</p>
+                    </div>
+                    <div class="category-card" data-category="data">
+                        <div class="category-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Data Science</h3>
+                        <p>Analyze and interpret complex data sets</p>
+                    </div>
+                    <div class="category-card" data-category="devops">
+                        <div class="category-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h3>DevOps</h3>
+                        <p>Streamline development and operations processes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Featured Courses -->
+            <section class="section">
+                <h2>Featured Courses</h2>
+                <p>Top-rated courses recommended for your role and learning style.</p>
+                
+                <div class="courses-grid" id="featuredCourses">
+                    <!-- Featured courses will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Path Logic Section -->
+            <section class="section">
+                <h2>Dynamic Learning Path</h2>
+                <p>Our engine re-sequences training modules based on your performance and learning preferences.</p>
+                
+                <div class="path-container">
+                    <div class="path-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Cloud Fundamentals</h4>
+                            <p>Completed with 92% score. Proceeding to next module.</p>
+                        </div>
+                        <div class="step-actions">
+                            <button class="action-btn primary">Review</button>
+                        </div>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Containerization with Docker</h4>
+                            <p>Struggled with this concept. Added supplementary video resources.</p>
+                        </div>
+                        <div class="step-actions">
+                            <button class="action-btn primary">Retry</button>
+                            <button class="action-btn secondary">Get Help</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Explore Courses Page -->
+    <div class="page-content" id="explorePage">
+        <div class="container">
+            <section class="section">
+                <h2>Course Catalog</h2>
+                <p>Browse our library of corporate resources tagged by difficulty and format.</p>
+                
+                <div class="course-filters">
+                    <button class="filter-btn active" data-filter="all">All Courses</button>
+                    <button class="filter-btn" data-filter="cloud">Cloud</button>
+                    <button class="filter-btn" data-filter="security">Security</button>
+                    <button class="filter-btn" data-filter="data">Data Science</button>
+                    <button class="filter-btn" data-filter="devops">DevOps</button>
+                    <button class="filter-btn" data-filter="beginner">Beginner</button>
+                    <button class="filter-btn" data-filter="intermediate">Intermediate</button>
+                    <button class="filter-btn" data-filter="advanced">Advanced</button>
+                </div>
+                
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Enhanced My Learning Page -->
+    <div class="page-content" id="mylearningPage">
+        <div class="container">
+            <!-- Learning Statistics -->
+            <section class="section">
+                <h2>My Learning Dashboard</h2>
+                <p>Track your progress, achievements, and learning journey all in one place.</p>
+                
+                <div class="learning-stats-container">
+                    <div class="learning-stat-card">
+                        <div class="learning-stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="learning-stat-value">3</div>
+                        <div class="learning-stat-label">Active Courses</div>
+                    </div>
+                    <div class="learning-stat-card">
+                        <div class="learning-stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="learning-stat-value">42h</div>
+                        <div class="learning-stat-label">Learning Hours</div>
+                    </div>
+                    <div class="learning-stat-card">
+                        <div class="learning-stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="learning-stat-value">87%</div>
+                        <div class="learning-stat-label">Avg. Score</div>
+                    </div>
+                    <div class="learning-stat-card">
+                        <div class="learning-stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="learning-stat-value">24</div>
+                        <div class="learning-stat-label">Modules Completed</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- In-Progress Courses -->
+            <section class="section">
+                <h2>Continue Learning</h2>
+                <p>Pick up where you left off with these in-progress courses.</p>
+                
+                <div class="learning-courses" id="learningCourses">
+                    <!-- Learning courses will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Learning Timeline -->
+            <section class="section">
+                <h2>Recent Learning Activity</h2>
+                <p>Your learning journey and recent accomplishments.</p>
+                
+                <div class="learning-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Today</div>
+                        <div class="timeline-content">
+                            <h4>Completed Module: AWS Networking Fundamentals</h4>
+                            <p>Scored 92% on the assessment. Great progress in understanding VPC configurations.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Yesterday</div>
+                        <div class="timeline-content">
+                            <h4>Started: Containerization with Docker</h4>
+                            <p>Watched 2 hours of video content and completed hands-on lab exercises.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2 days ago</div>
+                        <div class="timeline-content">
+                            <h4>Earned: Cloud Fundamentals Badge</h4>
+                            <p>Completed the Cloud Fundamentals specialization with distinction.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">1 week ago</div>
+                        <div class="timeline-content">
+                            <h4>Joined Study Group: Data Analytics</h4>
+                            <p>Collaborated with 5 other learners on Power BI dashboard projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced Recommended Courses -->
+            <section class="section">
+                <h2>Recommended For You</h2>
+                <p>Personalized recommendations based on your learning style, progress, and career goals.</p>
+                
+                <div class="courses-grid" id="recommendedCourses">
+                    <!-- Recommended courses will be populated by JavaScript -->
+                </div>
+
+                <!-- Why These Recommendations? -->
+                <div style="margin-top: 2rem; background-color: #f8fafc; padding: 1.5rem; border-radius: var(--border-radius);">
+                    <h4><i class="fas fa-lightbulb" style="color: var(--warning-color);"></i> Why These Recommendations?</h4>
+                    <p>Our AI analyzes your learning patterns, completion rates, and skill gaps to suggest the most relevant courses:</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                        <li><strong>Based on your learning style:</strong> Visual & Hands-on preferences detected</li>
+                        <li><strong>Skill gap analysis:</strong> Identified areas for improvement in cloud security</li>
+                        <li><strong>Career path alignment:</strong> Matched with your goal of becoming a Cloud Architect</li>
+                        <li><strong>Peer comparison:</strong> Popular among professionals in your role and department</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="page-content" id="dashboardPage">
+        <div class="container">
+            <section class="section">
+                <h2>Professional Dashboard</h2>
+                <p>Your personalized learning overview with recommendations and progress tracking.</p>
+                
+                <div class="dashboard-container">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-certificate"></i> Current Certification Path</h3>
+                        <ul class="certification-path">
+                            <li>
+                                <div class="path-status completed"></div>
+                                <span>AWS Cloud Practitioner</span>
+                            </li>
+                            <li>
+                                <div class="path-status current"></div>
+                                <span>AWS Solutions Architect - Associate</span>
+                            </li>
+                            <li>
+                                <div class="path-status pending"></div>
+                                <span>AWS Solutions Architect - Professional</span>
+                            </li>
+                            <li>
+                                <div class="path-status pending"></div>
+                                <span>DevOps Engineering Certification</span>
+                            </li>
+                            <li>
+                                <div class="path-status pending"></div>
+                                <span>Cloud Security Specialist</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-clock"></i> Estimated Time to Completion</h3>
+                        <div class="time-estimate">42 days</div>
+                        <p>Based on your current pace and module complexity, you're expected to complete your current certification path in approximately 6 weeks.</p>
+                        <div class="progress-bar" style="margin-top: 1rem;">
+                            <div class="progress-fill" style="width: 30%"></div>
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">30% of path completed</p>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-lightbulb"></i> Recommended Next Asset</h3>
+                        <p>Based on your learning style and current progress, we recommend:</p>
+                        
+                        <div class="recommended-asset">
+                            <div class="recommended-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div>
+                                <h4>Kubernetes Networking Deep Dive</h4>
+                                <p>Video tutorial with hands-on examples</p>
+                                <div class="asset-tags">
+                                    <div class="tag difficulty">Intermediate</div>
+                                    <div class="tag format">Video</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="action-btn primary" style="width: 100%; margin-top: 1rem;">Start This Module</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skill Progress Section -->
+            <section class="section">
+                <h2>Skill Progress</h2>
+                <p>Track your progress across different skill domains.</p>
+                
+                <div class="progress-container">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Cloud Architecture</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Data Security</span>
+                            <span>72%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>DevOps Practices</span>
+                            <span>63%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 63%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Machine Learning</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="page-content" id="profilePage">
+        <div class="container">
+            <section class="section">
+                <h2>Employee Profiling</h2>
+                <p>Track progress through simulation scores, time-to-completion, and preferred media type.</p>
+                
+                <div class="profile-container">
+                    <div class="profile-info">
+                        <h3 id="profileName">Harshal Gawai</h3>
+                        <p><strong>Role:</strong> <span id="profileRole">Software Developer</span></p>
+                        <p><strong>Department:</strong> <span id="profileDepartment">Engineering</span></p>
+                        <p><strong>Tenure:</strong> 3 years</p>
+                        
+                        <div class="learning-style">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Learning Style: Visual & Hands-on</span>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-box">
+                                <div class="stat-value">87%</div>
+                                <div class="stat-label">Avg. Simulation Score</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">2.4</div>
+                                <div class="stat-label">Avg. Completion Time (days)</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">24</div>
+                                <div class="stat-label">Modules Completed</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">Active Certifications</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <h3>Recent Achievements</h3>
+                        <div class="achievements">
+                            <div class="achievement-item">
+                                <i class="fas fa-trophy" style="color: var(--warning-color);"></i>
+                                <span>Completed AWS Cloud Practitioner</span>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-medal" style="color: var(--success-color);"></i>
+                                <span>Top 10% in Cloud Security Assessment</span>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                                <span>Perfect score in Docker Fundamentals</span>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-award" style="color: var(--accent-color);"></i>
+                                <span>Consistent Learner - 30 day streak</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Course Detail Page -->
+    <div class="page-content" id="courseDetailPage">
+        <div class="course-detail-header">
+            <div class="container">
+                <h1 id="courseDetailTitle">Course Title</h1>
+                <p id="courseDetailDescription">Course description will appear here</p>
+            </div>
+        </div>
+        
+        <div class="container" style="margin-top: -2rem;">
+            <div class="course-detail-container">
+                <div class="course-main-content">
+                    <div class="section">
+                        <h2>About This Course</h2>
+                        <div id="courseDetailContent">
+                            <!-- Course content will be populated by JavaScript -->
+                        </div>
+                        
+                        <h3 style="margin-top: 2rem;">Course Syllabus</h3>
+                        <ul class="module-list" id="courseModules">
+                            <!-- Modules will be populated by JavaScript -->
+                        </ul>
+                        
+                        <div class="instructor-card" id="courseInstructor">
+                            <!-- Instructor info will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-sidebar">
+                    <div class="course-sidebar-card">
+                        <h3>Enroll in this Course</h3>
+                        <ul class="course-features">
+                            <li><i class="fas fa-play-circle"></i> <span>25 hours of video content</span></li>
+                            <li><i class="fas fa-file-alt"></i> <span>Downloadable resources</span></li>
+                            <li><i class="fas fa-certificate"></i> <span>Certificate of completion</span></li>
+                            <li><i class="fas fa-infinity"></i> <span>Lifetime access</span></li>
+                        </ul>
+                        <div class="course-price" id="coursePrice">$99.99</div>
+                        <button class="enroll-btn" id="enrollBtn">Enroll Now</button>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--gray-color);">30-day money-back guarantee</p>
+                    </div>
+                    
+                    <div class="course-sidebar-card">
+                        <h3>Course Details</h3>
+                        <div class="course-meta">
+                            <span><i class="fas fa-signal"></i> <span id="courseLevel">Intermediate</span></span>
+                            <span><i class="fas fa-clock"></i> <span id="courseDuration">4 weeks</span></span>
+                        </div>
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span id="courseRating">4.5 (1,234 ratings)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">SkillStream</div>
+                    <p>Dynamic Workforce Upskilling Platform</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="explore">Explore</a></li>
+                        <li><a href="#" class="nav-link" data-page="mylearning">My Learning</a></li>
+                        <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SkillStream. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State management
+        let currentUser = null;
+        let currentPage = 'home';
+        let enrolledCourses = [];
+        
+        // Check if user is already logged in (from localStorage)
+        function checkLoginStatus() {
+            const user = localStorage.getItem('skillstream_user');
+            if (user) {
+                currentUser = JSON.parse(user);
+                updateUIForLoggedInUser();
+            } else {
+                updateUIForLoggedOutUser();
+            }
+            
+            // Load enrolled courses
+            const enrolled = localStorage.getItem('skillstream_enrolled');
+            if (enrolled) {
+                enrolledCourses = JSON.parse(enrolled);
+            }
+        }
+        
+        // Update UI for logged in user
+        function updateUIForLoggedInUser() {
+            const authButtons = document.getElementById('authButtons');
+            const firstName = currentUser.name.split(' ')[0];
+            const initial = firstName.charAt(0).toUpperCase();
+            
+            authButtons.innerHTML = `
+                <div class="user-info">
+                    <div class="user-avatar">${initial}</div>
+                    <span>Hi, ${firstName}</span>
+                </div>
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            `;
+            
+            // Update profile with user data
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileRole').textContent = currentUser.role;
+            document.getElementById('profileDepartment').textContent = currentUser.department;
+            
+            // Add logout event listener
+            document.getElementById('logoutBtn').addEventListener('click', logoutUser);
+            
+            // Update my learning page
+            updateMyLearningPage();
+        }
+        
+        // Update UI for logged out user
+        function updateUIForLoggedOutUser() {
+            const authButtons = document.getElementById('authButtons');
+            authButtons.innerHTML = `
+                <button class="btn-login" id="loginBtn">Log In</button>
+                <button class="btn-signup" id="signupBtn">Sign Up</button>
+            `;
+            
+            // Reset profile to default
+            document.getElementById('profileName').textContent = 'Harshal Gawai';
+            document.getElementById('profileRole').textContent = 'Software Developer';
+            document.getElementById('profileDepartment').textContent = 'Engineering';
+            
+            // Add event listeners to buttons
+            document.getElementById('loginBtn').addEventListener('click', () => openAuthModal('login'));
+            document.getElementById('signupBtn').addEventListener('click', () => openAuthModal('signup'));
+        }
+        
+        // Logout user
+        function logoutUser() {
+            localStorage.removeItem('skillstream_user');
+            currentUser = null;
+            updateUIForLoggedOutUser();
+            showNotification('Logged out successfully', 'success');
+            
+            // Clear enrolled courses for demo
+            enrolledCourses = [];
+        }
+        
+        // Open authentication modal
+        function openAuthModal(tab = 'login') {
+            const modal = document.getElementById('authModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Set active tab
+            switchTab(tab);
+        }
+        
+        // Close authentication modal
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Reset forms
+            document.getElementById('loginForm').reset();
+            document.getElementById('signupForm').reset();
+        }
+        
+        // Switch between login and signup tabs
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Update forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                if (form.id === `${tab}Form`) {
+                    form.classList.add('active');
+                } else {
+                    form.classList.remove('active');
+                }
+            });
+            
+            // Update modal title
+            const modalTitle = document.getElementById('modalTitle');
+            modalTitle.textContent = tab === 'login' ? 'Welcome Back to SkillStream' : 'Join SkillStream Today';
+        }
+        
+        // Handle login form submission
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // In a real app, you would make an API call here
+            // For demo purposes, we'll simulate a successful login
+            
+            // Check if user exists in localStorage
+            const users = JSON.parse(localStorage.getItem('skillstream_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Successful login
+                currentUser = {
+                    name: user.name,
+                    email: user.email,
+                    role: user.role,
+                    department: user.department
+                };
+                
+                // Save user to localStorage
+                localStorage.setItem('skillstream_user', JSON.stringify(currentUser));
+                
+                // Update UI
+                updateUIForLoggedInUser();
+                
+                // Close modal
+                closeAuthModal();
+                
+                // Show success message
+                showNotification('Login successful! Welcome back.', 'success');
+            } else {
+                // Failed login
+                showNotification('Invalid email or password', 'error');
+            }
+        }
+        
+        // Handle signup form submission
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const department = document.getElementById('signupDepartment').value;
+            const role = document.getElementById('signupRole').value;
+            
+            // Validation
+            if (!name || !email || !password || !confirmPassword || !department || !role) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showNotification('Password must be at least 8 characters long', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('skillstream_users') || '[]');
+            const userExists = users.some(u => u.email === email);
+            
+            if (userExists) {
+                showNotification('An account with this email already exists', 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                name,
+                email,
+                password, // In a real app, this should be hashed
+                role,
+                department,
+                createdAt: new Date().toISOString()
+            };
+            
+            // Save user to users list
+            users.push(newUser);
+            localStorage.setItem('skillstream_users', JSON.stringify(users));
+            
+            // Log the user in
+            currentUser = {
+                name,
+                email,
+                role,
+                department
+            };
+            
+            localStorage.setItem('skillstream_user', JSON.stringify(currentUser));
+            
+            // Update UI
+            updateUIForLoggedInUser();
+            
+            // Close modal
+            closeAuthModal();
+            
+            // Show success message
+            showNotification('Account created successfully! Welcome to SkillStream.', 'success');
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="close-notification">&times;</button>
+            `;
+            
+            // Add styles
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.padding = '1rem 1.5rem';
+            notification.style.borderRadius = 'var(--border-radius)';
+            notification.style.boxShadow = 'var(--box-shadow)';
+            notification.style.zIndex = '1001';
+            notification.style.display = 'flex';
+            notification.style.alignItems = 'center';
+            notification.style.gap = '1rem';
+            notification.style.fontWeight = '500';
+            notification.style.animation = 'slideIn 0.3s ease';
+            
+            if (type === 'success') {
+                notification.style.backgroundColor = '#d1fae5';
+                notification.style.color = '#065f46';
+                notification.style.border = '1px solid #a7f3d0';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = '#fee2e2';
+                notification.style.color = '#991b1b';
+                notification.style.border = '1px solid #fecaca';
+            } else {
+                notification.style.backgroundColor = '#dbeafe';
+                notification.style.color = '#1e40af';
+                notification.style.border = '1px solid #bfdbfe';
+            }
+            
+            // Add close button styles
+            const closeBtn = notification.querySelector('.close-notification');
+            closeBtn.style.background = 'none';
+            closeBtn.style.border = 'none';
+            closeBtn.style.fontSize = '1.2rem';
+            closeBtn.style.cursor = 'pointer';
+            closeBtn.style.color = 'inherit';
+            
+            // Add to document
+            document.body.appendChild(notification);
+            
+            // Add close functionality
+            closeBtn.addEventListener('click', () => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+            
+            // Add keyframes for animation
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Enhanced Course data with recommendation reasons
+        const courses = [
+            {
+                id: 1,
+                title: "Excel to Power BI: Data Analysis & Business Intelligence",
+                description: "Master data analysis by transitioning from Excel to Power BI. Learn to create interactive dashboards and advanced business intelligence reports.",
+                category: "data",
+                level: "intermediate",
+                duration: "6 weeks",
+                instructor: "David Analytics",
+                rating: 4.5,
+                students: 8923,
+                price: 119.99,
+                imageType: "data-analytics",
+                recommendationReasons: [
+                    "Matches your interest in data visualization",
+                    "Popular among Engineering department peers",
+                    "Complements your current Cloud learning path",
+                    "High completion rate for visual learners"
+                ],
+                modules: [
+                    { title: "Excel Data Analysis Fundamentals", duration: "3 hours" },
+                    { title: "Introduction to Power BI", duration: "4 hours" },
+                    { title: "Data Modeling in Power BI", duration: "5 hours" },
+                    { title: "Creating Interactive Dashboards", duration: "6 hours" },
+                    { title: "Advanced DAX Formulas", duration: "4 hours" },
+                    { title: "Business Intelligence Reporting", duration: "5 hours" }
+                ],
+                instructorInfo: {
+                    name: "David Analytics",
+                    title: "Senior Data Analyst",
+                    bio: "David has 8+ years of experience in business intelligence and data visualization. He has helped numerous organizations transform their data analysis processes.",
+                    students: 35000
+                }
+            },
+            {
+                id: 2,
+                title: "AWS Cloud Practitioner Essentials",
+                description: "Learn the fundamentals of AWS cloud services and prepare for the AWS Cloud Practitioner certification.",
+                category: "cloud",
+                level: "beginner",
+                duration: "4 weeks",
+                instructor: "Jane Smith",
+                rating: 4.7,
+                students: 12543,
+                price: 99.99,
+                imageType: "cloud",
+                recommendationReasons: [
+                    "Next logical step in your Cloud certification path",
+                    "High success rate for hands-on learners",
+                    "Essential for your Cloud Architect career goal",
+                    "Recently updated with latest AWS features"
+                ],
+                modules: [
+                    { title: "Introduction to Cloud Computing", duration: "2 hours" },
+                    { title: "AWS Global Infrastructure", duration: "3 hours" },
+                    { title: "Core AWS Services", duration: "5 hours" },
+                    { title: "Security and Compliance", duration: "4 hours" },
+                    { title: "Billing and Pricing", duration: "2 hours" }
+                ],
+                instructorInfo: {
+                    name: "Jane Smith",
+                    title: "Senior Cloud Architect",
+                    bio: "Jane has 10+ years of experience in cloud architecture and has helped hundreds of enterprises migrate to AWS.",
+                    students: 50000
+                }
+            },
+            {
+                id: 3,
+                title: "Cybersecurity Fundamentals",
+                description: "Learn essential cybersecurity concepts to protect systems and data from modern threats.",
+                category: "security",
+                level: "beginner",
+                duration: "5 weeks",
+                instructor: "Michael Chen",
+                rating: 4.6,
+                students: 15678,
+                price: 89.99,
+                imageType: "security",
+                recommendationReasons: [
+                    "Identified as a skill gap in your profile",
+                    "High demand in current job market",
+                    "Complements your Cloud Architecture skills",
+                    "Interactive labs match your learning style"
+                ],
+                modules: [
+                    { title: "Introduction to Cybersecurity", duration: "2 hours" },
+                    { title: "Network Security", duration: "4 hours" },
+                    { title: "Cryptography Basics", duration: "3 hours" },
+                    { title: "Threat Detection", duration: "5 hours" },
+                    { title: "Incident Response", duration: "3 hours" }
+                ],
+                instructorInfo: {
+                    name: "Michael Chen",
+                    title: "Chief Security Officer",
+                    bio: "Michael has 15 years of experience in cybersecurity and has led security teams at major financial institutions.",
+                    students: 45000
+                }
+            },
+            {
+                id: 4,
+                title: "Data Science with Python",
+                description: "Learn data analysis, visualization, and machine learning using Python and popular libraries.",
+                category: "data",
+                level: "intermediate",
+                duration: "8 weeks",
+                instructor: "Sarah Williams",
+                rating: 4.9,
+                students: 23456,
+                price: 149.99,
+                imageType: "data-analytics",
+                recommendationReasons: [
+                    "Builds on your analytical thinking skills",
+                    "Popular among Software Developers",
+                    "High visual content matches your learning style",
+                    "Projects provide hands-on experience"
+                ],
+                modules: [
+                    { title: "Python for Data Science", duration: "4 hours" },
+                    { title: "Data Analysis with Pandas", duration: "6 hours" },
+                    { title: "Data Visualization", duration: "5 hours" },
+                    { title: "Machine Learning Basics", duration: "7 hours" },
+                    { title: "Real-world Projects", duration: "8 hours" }
+                ],
+                instructorInfo: {
+                    name: "Sarah Williams",
+                    title: "Data Science Lead",
+                    bio: "Sarah has a PhD in Data Science and has published numerous papers on machine learning applications.",
+                    students: 60000
+                }
+            },
+            {
+                id: 5,
+                title: "Advanced Azure Architecture",
+                description: "Design and implement advanced solutions on Microsoft Azure for enterprise-scale applications.",
+                category: "cloud",
+                level: "advanced",
+                duration: "7 weeks",
+                instructor: "Robert Davis",
+                rating: 4.8,
+                students: 7654,
+                price: 159.99,
+                imageType: "cloud",
+                recommendationReasons: [
+                    "Aligns with your Cloud Architect career path",
+                    "Complements your AWS knowledge",
+                    "Enterprise case studies match your experience level",
+                    "High rating from Engineering professionals"
+                ],
+                modules: [
+                    { title: "Azure Architecture Patterns", duration: "4 hours" },
+                    { title: "Advanced Networking", duration: "5 hours" },
+                    { title: "Security Best Practices", duration: "6 hours" },
+                    { title: "Cost Optimization", duration: "3 hours" },
+                    { title: "Case Studies", duration: "5 hours" }
+                ],
+                instructorInfo: {
+                    name: "Robert Davis",
+                    title: "Azure Solutions Architect",
+                    bio: "Robert is a Microsoft MVP with extensive experience designing cloud solutions for large enterprises.",
+                    students: 40000
+                }
+            },
+            {
+                id: 6,
+                title: "DevSecOps Implementation",
+                description: "Integrate security into your DevOps pipeline for continuous security and compliance.",
+                category: "devops",
+                level: "intermediate",
+                duration: "6 weeks",
+                instructor: "Lisa Brown",
+                rating: 4.7,
+                students: 5432,
+                price: 119.99,
+                imageType: "security",
+                recommendationReasons: [
+                    "Bridges your Cloud and Security interests",
+                    "Growing demand in modern software teams",
+                    "Hands-on labs match your learning preference",
+                    "Direct application to your current projects"
+                ],
+                modules: [
+                    { title: "DevSecOps Fundamentals", duration: "3 hours" },
+                    { title: "Security Testing Tools", duration: "5 hours" },
+                    { title: "CI/CD Security", duration: "4 hours" },
+                    { title: "Compliance Automation", duration: "4 hours" },
+                    { title: "Implementation Strategies", duration: "5 hours" }
+                ],
+                instructorInfo: {
+                    name: "Lisa Brown",
+                    title: "Security Engineer",
+                    bio: "Lisa specializes in integrating security into development pipelines and has implemented DevSecOps at multiple organizations.",
+                    students: 28000
+                }
+            }
+        ];
+        
+        // Render courses with enhanced images
+        function renderCourses(coursesToRender, containerId, showEnrollButton = true, showRecommendationReasons = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            coursesToRender.forEach(course => {
+                let imageHtml = '';
+                
+                // Generate different image styles based on course type
+                if (course.imageType === 'data-analytics') {
+                    imageHtml = `
+                        <div class="course-image">
+                            <div class="course-image-bg data-analytics-image">
+                                <div class="specialization-badge">Specialization</div>
+                                <div class="rating-badge">
+                                    <i class="fas fa-star"></i>
+                                    <span>${course.rating}</span>
+                                </div>
+                                <div class="data-icon-container">
+                                    <i class="fas fa-chart-line data-icon"></i>
+                                </div>
+                                <div class="course-image-title">Excel to Power BI</div>
+                                <div class="course-image-subtitle">Data Analysis & Business Intelligence</div>
+                            </div>
+                        </div>
+                    `;
+                } else if (course.imageType === 'cloud') {
+                    imageHtml = `
+                        <div class="course-image">
+                            <div class="course-image-bg cloud-image">
+                                <div class="specialization-badge">Specialization</div>
+                                <div class="rating-badge">
+                                    <i class="fas fa-star"></i>
+                                    <span>${course.rating}</span>
+                                </div>
+                                <i class="fas fa-cloud cloud-icon"></i>
+                                <div class="cloud-text">${course.title.includes('AWS') ? 'AWS Cloud' : 'Azure Architecture'}</div>
+                            </div>
+                        </div>
+                    `;
+                } else if (course.imageType === 'security') {
+                    imageHtml = `
+                        <div class="course-image">
+                            <div class="course-image-bg security-image">
+                                <div class="specialization-badge">Specialization</div>
+                                <div class="rating-badge">
+                                    <i class="fas fa-star"></i>
+                                    <span>${course.rating}</span>
+                                </div>
+                                <i class="fas fa-shield-alt shield-icon"></i>
+                                <div class="security-text">${course.title.includes('Cybersecurity') ? 'Cybersecurity' : 'DevSecOps'}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Generate recommendation reasons if needed
+                let recommendationHtml = '';
+                if (showRecommendationReasons && course.recommendationReasons) {
+                    recommendationHtml = `
+                        <div class="recommendation-reason">
+                            <strong><i class="fas fa-lightbulb"></i> Recommended because:</strong>
+                            <ul style="margin-top: 0.3rem; padding-left: 1.2rem;">
+                                ${course.recommendationReasons.map(reason => `<li>${reason}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.dataset.id = course.id;
+                courseCard.innerHTML = `
+                    ${imageHtml}
+                    <div class="course-content">
+                        <h4>${course.title}</h4>
+                        <p>${course.description}</p>
+                        <div class="course-instructor">
+                            <i class="fas fa-user"></i>
+                            <span>${course.instructor}</span>
+                        </div>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${course.rating} (${course.students.toLocaleString()})</span>
+                            </div>
+                            <div class="course-price">$${course.price}</div>
+                        </div>
+                        ${recommendationHtml}
+                        <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                            <button class="action-btn primary view-course" data-id="${course.id}">View Course</button>
+                            ${showEnrollButton ? `<button class="action-btn secondary enroll-course" data-id="${course.id}">Enroll</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(courseCard);
+            });
+            
+            // Add event listeners to view course buttons
+            document.querySelectorAll('.view-course').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const courseId = this.dataset.id;
+                    showCourseDetail(courseId);
+                });
+            });
+            
+            // Add event listeners to enroll buttons
+            document.querySelectorAll('.enroll-course').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const courseId = this.dataset.id;
+                    enrollInCourse(courseId);
+                });
+            });
+        }
+        
+        // Show course detail
+        function showCourseDetail(courseId) {
+            const course = courses.find(c => c.id == courseId);
+            if (!course) return;
+            
+            // Update course detail page
+            document.getElementById('courseDetailTitle').textContent = course.title;
+            document.getElementById('courseDetailDescription').textContent = course.description;
+            document.getElementById('courseLevel').textContent = course.level.charAt(0).toUpperCase() + course.level.slice(1);
+            document.getElementById('courseDuration').textContent = course.duration;
+            document.getElementById('courseRating').textContent = `${course.rating} (${course.students.toLocaleString()} ratings)`;
+            document.getElementById('coursePrice').textContent = `$${course.price}`;
+            
+            // Update course content
+            document.getElementById('courseDetailContent').innerHTML = `
+                <p>This comprehensive course will teach you everything you need to know about ${course.title.split(':')[0]}. Whether you're a beginner or looking to advance your skills, this course provides practical, hands-on experience.</p>
+                <p><strong>What you'll learn:</strong></p>
+                <ul>
+                    <li>Master the fundamental concepts and best practices</li>
+                    <li>Gain practical experience through hands-on labs</li>
+                    <li>Prepare for industry-recognized certifications</li>
+                    <li>Apply your knowledge to real-world scenarios</li>
+                </ul>
+            `;
+            
+            // Update modules
+            const modulesList = document.getElementById('courseModules');
+            modulesList.innerHTML = '';
+            course.modules.forEach((module, index) => {
+                const moduleItem = document.createElement('li');
+                moduleItem.className = 'module-item';
+                moduleItem.innerHTML = `
+                    <div>
+                        <strong>Module ${index + 1}:</strong> ${module.title}
+                    </div>
+                    <div class="module-duration">
+                        ${module.duration}
+                    </div>
+                `;
+                modulesList.appendChild(moduleItem);
+            });
+            
+            // Update instructor info
+            document.getElementById('courseInstructor').innerHTML = `
+                <div class="instructor-avatar">
+                    ${course.instructorInfo.name.split(' ').map(n => n[0]).join('')}
+                </div>
+                <div>
+                    <h4>${course.instructorInfo.name}</h4>
+                    <p><strong>${course.instructorInfo.title}</strong></p>
+                    <p>${course.instructorInfo.bio}</p>
+                    <p style="margin-top: 0.5rem; color: var(--gray-color);">
+                        <i class="fas fa-graduation-cap"></i> ${course.instructorInfo.students.toLocaleString()} students
+                    </p>
+                </div>
+            `;
+            
+            // Update enroll button
+            document.getElementById('enrollBtn').dataset.id = course.id;
+            
+            // Show course detail page
+            switchPage('courseDetail');
+        }
+        
+        // Enroll in course
+        function enrollInCourse(courseId) {
+            if (!currentUser) {
+                showNotification('Please log in to enroll in courses', 'error');
+                openAuthModal('login');
+                return;
+            }
+            
+            const course = courses.find(c => c.id == courseId);
+            if (!course) return;
+            
+            // Check if already enrolled
+            if (enrolledCourses.includes(courseId)) {
+                showNotification('You are already enrolled in this course', 'info');
+                return;
+            }
+            
+            // Add to enrolled courses
+            enrolledCourses.push(courseId);
+            localStorage.setItem('skillstream_enrolled', JSON.stringify(enrolledCourses));
+            
+            showNotification(`Successfully enrolled in "${course.title}"`, 'success');
+            
+            // Update my learning page
+            updateMyLearningPage();
+        }
+        
+        // Update my learning page
+        function updateMyLearningPage() {
+            if (!currentUser) return;
+            
+            // Get enrolled courses
+            const enrolled = courses.filter(course => enrolledCourses.includes(course.id));
+            
+            // Render enrolled courses
+            const learningContainer = document.getElementById('learningCourses');
+            if (!learningContainer) return;
+            
+            if (enrolled.length === 0) {
+                learningContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--gray-color);">
+                        <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>No courses yet</h3>
+                        <p>Enroll in courses to start your learning journey</p>
+                        <button class="action-btn primary nav-link" data-page="explore" style="margin-top: 1rem;">Browse Courses</button>
+                    </div>
+                `;
+                
+                // Render empty recommendations
+                const recommendedContainer = document.getElementById('recommendedCourses');
+                if (recommendedContainer) {
+                    recommendedContainer.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--gray-color);">
+                            <i class="fas fa-graduation-cap" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Get personalized recommendations</h3>
+                            <p>Enroll in your first course to receive AI-driven recommendations</p>
+                        </div>
+                    `;
+                }
+                return;
+            }
+            
+            // Render enrolled courses with progress
+            learningContainer.innerHTML = '';
+            enrolled.forEach(course => {
+                const progress = Math.floor(Math.random() * 30) + 10; // Random progress between 10-40%
+                const lastAccessed = ["Yesterday", "2 days ago", "Last week"][Math.floor(Math.random() * 3)];
+                
+                // Generate image for learning courses
+                let imageHtml = '';
+                if (course.imageType === 'data-analytics') {
+                    imageHtml = `
+                        <div class="course-image">
+                            <div class="course-image-bg data-analytics-image">
+                                <div class="data-icon-container">
+                                    <i class="fas fa-chart-line data-icon"></i>
+                                </div>
+                                <div class="course-image-title">Excel to Power BI</div>
+                            </div>
+                        </div>
+                    `;
+                } else if (course.imageType === 'cloud') {
+                    imageHtml = `
+                        <div class="course-image">
+                            <div class="course-image-bg cloud-image">
+                                <i class="fas fa-cloud cloud-icon"></i>
+                            </div>
+                        </div>
+                    `;
+                } else if (course.imageType === 'security') {
+                    imageHtml = `
+                        <div class="course-image">
+                            <div class="course-image-bg security-image">
+                                <i class="fas fa-shield-alt shield-icon"></i>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                const courseCard = document.createElement('div');
+                courseCard.className = 'learning-course-card';
+                courseCard.innerHTML = `
+                    ${imageHtml}
+                    <div class="course-content">
+                        <h4>${course.title}</h4>
+                        <p>${course.description.substring(0, 100)}...</p>
+                        <div class="course-instructor">
+                            <i class="fas fa-user"></i>
+                            <span>${course.instructor}</span>
+                        </div>
+                        <div style="margin-top: 0.5rem; color: var(--gray-color); font-size: 0.9rem;">
+                            <i class="far fa-clock"></i> Last accessed: ${lastAccessed}
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <button class="action-btn primary continue-learning" data-id="${course.id}">Continue Learning</button>
+                        </div>
+                    </div>
+                    <div class="learning-progress">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>${progress}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                `;
+                learningContainer.appendChild(courseCard);
+            });
+            
+            // Add event listeners to continue learning buttons
+            document.querySelectorAll('.continue-learning').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const courseId = this.dataset.id;
+                    showCourseDetail(courseId);
+                });
+            });
+            
+            // Update recommended courses (show courses not enrolled in)
+            const recommended = courses.filter(course => !enrolledCourses.includes(course.id)).slice(0, 3);
+            renderCourses(recommended, 'recommendedCourses', true, true);
+        }
+        
+        // Switch between pages
+        function switchPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(`${pageName}Page`).classList.add('active');
+            
+            // Update page navigation
+            const pageNav = document.getElementById('pageNav');
+            const pageTitle = document.getElementById('pageTitle');
+            
+            if (pageName === 'home') {
+                pageNav.classList.remove('active');
+            } else {
+                pageNav.classList.add('active');
+                
+                // Update page title
+                const titles = {
+                    'explore': 'Explore Courses',
+                    'mylearning': 'My Learning',
+                    'dashboard': 'Dashboard',
+                    'profile': 'Profile',
+                    'courseDetail': 'Course Details'
+                };
+                pageTitle.textContent = titles[pageName] || 'SkillStream';
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.page === pageName) {
+                    link.style.color = 'var(--primary-color)';
+                } else {
+                    link.style.color = '';
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            currentPage = pageName;
+        }
+        
+        // Filter courses
+        function filterCourses(category) {
+            let filteredCourses = courses;
+            
+            if (category !== 'all') {
+                if (['beginner', 'intermediate', 'advanced'].includes(category)) {
+                    filteredCourses = courses.filter(course => course.level === category);
+                } else {
+                    filteredCourses = courses.filter(course => course.category === category);
+                }
+            }
+            
+            renderCourses(filteredCourses, 'coursesGrid', true);
+        }
+        
+        // Search courses
+        function searchCourses(query) {
+            if (!query.trim()) {
+                renderCourses(courses, 'coursesGrid', true);
+                return;
+            }
+            
+            const filtered = courses.filter(course => 
+                course.title.toLowerCase().includes(query.toLowerCase()) ||
+                course.description.toLowerCase().includes(query.toLowerCase()) ||
+                course.instructor.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            renderCourses(filtered, 'coursesGrid', true);
+        }
+        
+        // Mobile navigation toggle
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Initialize
+        function init() {
+            // Check login status
+            checkLoginStatus();
+            
+            // Render featured courses with enhanced images
+            const featuredCourses = [
+                courses.find(c => c.id === 1), // Excel to Power BI
+                courses.find(c => c.id === 2), // AWS Cloud
+                courses.find(c => c.id === 3)  // Cybersecurity
+            ].filter(Boolean);
+            
+            renderCourses(featuredCourses, 'featuredCourses', true);
+            
+            // Render all courses in explore page
+            renderCourses(courses, 'coursesGrid', true);
+            
+            // Set up page navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.dataset.page;
+                    switchPage(page);
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                });
+            });
+            
+            // Home link
+            document.getElementById('homeLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage('home');
+            });
+            
+            // Category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    switchPage('explore');
+                    
+                    // Activate the corresponding filter button
+                    setTimeout(() => {
+                        document.querySelectorAll('.filter-btn').forEach(btn => {
+                            if (btn.dataset.filter === category) {
+                                btn.click();
+                            }
+                        });
+                    }, 100);
+                });
+            });
+            
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Get filter value
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Filter courses
+                    filterCourses(filter);
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                searchCourses(this.value);
+            });
+            
+            // Enroll button on course detail page
+            document.getElementById('enrollBtn').addEventListener('click', function() {
+                const courseId = this.dataset.id;
+                enrollInCourse(courseId);
+            });
+            
+            // Authentication event listeners
+            document.getElementById('closeModal').addEventListener('click', closeAuthModal);
+            
+            document.getElementById('authModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeAuthModal();
+                }
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchTab(this.dataset.tab);
+                });
+            });
+            
+            document.getElementById('switchToSignup').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchTab('signup');
+            });
+            
+            document.getElementById('switchToLogin').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchTab('login');
+            });
+            
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('signupForm').addEventListener('submit', handleSignup);
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.querySelector('.nav-links').classList.remove('active');
+                });
+            });
+            
+            // Simulate dynamic path adjustment
+            const pathStep2 = document.querySelector('.path-step:nth-child(2) .step-content h4');
+            const pathStep2Desc = document.querySelector('.path-step:nth-child(2) .step-content p');
+            
+            // Change module status after 5 seconds to simulate dynamic adjustment
+            setTimeout(() => {
+                if (pathStep2 && pathStep2Desc) {
+                    pathStep2.textContent = "Containerization with Docker";
+                    pathStep2Desc.textContent = "Supplementary resources added based on your learning style. Ready to retry.";
+                }
+            }, 5000);
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
